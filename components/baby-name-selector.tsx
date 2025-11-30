@@ -2,19 +2,13 @@
 
 import { useEffect, useState } from 'react'
 import { CheckIcon } from 'lucide-react'
+import { BabyName } from '@/types/BabyName';
 
-const data = await fetch('/osszesffi.txt')
-const text = await data.text()
-const names = text
-  .split('\n')
-  .map((name, index) => ({ id: index, name: name.trim() }))
-
-type BabyName = {
-  id: number
-  name: string
+type BabyNameSelectorProps = {
+  names: BabyName[]
 }
 
-export default function BabyNameSelector() {
+export default function BabyNameSelector({ names }: BabyNameSelectorProps) {
   const [babyNames] = useState<BabyName[]>(names)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedNames, setSelectedNames] = useState<number[]>([])
